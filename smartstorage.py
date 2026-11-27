@@ -50,7 +50,7 @@ def transfer(settings, force=False):
         raise ValueError("O SSD externo não está conectado ou o destino não existe.")
     if not sources:
         raise ValueError("Nenhuma pasta de origem foi autorizada.")
-    if any(destination == src or src in destination.parents for src in sources):
+    if any(destination == src or destination in src.parents or src in destination.parents for src in sources):
         raise ValueError("O destino não pode ficar dentro de uma pasta de origem.")
     system_root = Path.home().anchor or str(Path.home())
     before = free_gb(system_root)
