@@ -50,7 +50,7 @@ def transfer(settings, force=False):
         raise ValueError("O SSD externo não está conectado ou o destino não existe.")
     if not sources:
         raise ValueError("Nenhuma pasta de origem foi autorizada.")
-    if any(destination == src or destination in src.parents for src in sources):
+    if any(destination == src or src in destination.parents for src in sources):
         raise ValueError("O destino não pode ficar dentro de uma pasta de origem.")
     system_root = Path.home().anchor or str(Path.home())
     before = free_gb(system_root)
@@ -261,7 +261,7 @@ class App:
             if os.name != "nt":
                 raise OSError("O agendamento automático está disponível no Windows.")
             cmd = APP_DIR / "run_smartstorage.cmd"
-            cmd.write_text(f'@echo off\ncd /d "{Path(__file__).resolve().parent.parent}"\n"{sys.executable}" -m smartstorage --run-once\n', encoding="utf-8")
+            cmd.write_text(f'@echo off\ncd /d "{Path(__file__).resolve().parent}"\n"{sys.executable}" -m smartstorage --run-once\n', encoding="utf-8")
             python = Path(sys.executable)
             if python.name.lower() == "python.exe" and python.with_name("pythonw.exe").exists():
                 python = python.with_name("pythonw.exe")
