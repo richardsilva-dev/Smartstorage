@@ -1,0 +1,8 @@
+[project]
+name = "smartstorage"
+version = "0.1.0"
+description = "Verified scheduled storage cleanup to an external drive"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
